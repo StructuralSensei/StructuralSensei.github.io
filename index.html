@@ -4,35 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <!-- Security -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Search engines -->
-    <title>Structural Sensei | Engineering &amp; Automation Hub</title>
-    <meta name="description" content="Structural Sensei: Python automation, data architecture and workflow streamlining for engineering and business teams, from a civil engineer with 13+ years in technical management.">
-    <meta name="keywords" content="Python automation, civil engineering software, data architecture, SQL design, workflow automation, LIMS, ERP, CRM">
-    <meta name="author" content="Structural Sensei">
+    <title>Structural Sensei | Python Automation and Engineering Software</title>
+    <meta name="description" content="Python automation, data architecture and workflow tools from a civil engineer with 13+ years in technical management. Services for engineering and operations teams, plus the Sensei Takeoff Chrome extension.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="googlebot" content="index, follow">
     <meta name="theme-color" content="#090d16">
     <link rel="canonical" href="https://www.structuralsensei.cc/">
-
-    <!-- Google Search Console verification: replace with the token Search Console gives you -->
     <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN">
 
-    <!-- Open Graph / social -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Structural Sensei">
-    <meta property="og:title" content="Structural Sensei | Engineering &amp; Automation Hub">
-    <meta property="og:description" content="Python automation, data architecture and workflow streamlining for engineering and business teams.">
+    <meta property="og:title" content="Structural Sensei | Python Automation and Engineering Software">
+    <meta property="og:description" content="Python automation, data architecture and workflow tools for engineering and operations teams.">
     <meta property="og:url" content="https://www.structuralsensei.cc/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Structural Sensei | Engineering &amp; Automation Hub">
-    <meta name="twitter:description" content="Python automation, data architecture and workflow streamlining for engineering and business teams.">
 
-    <!-- Structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -40,13 +28,11 @@
         {
           "@type": "Person",
           "@id": "https://www.structuralsensei.cc/#person",
-          "name": "Structural Sensei",
-          "jobTitle": "Technical Manager and Automation Specialist",
+          "name": "Wico Buys",
+          "jobTitle": "Technical Manager and Automation Developer",
           "url": "https://www.structuralsensei.cc/",
           "email": "mailto:wico.pydev@gmail.com",
-          "sameAs": [
-            "https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a"
-          ]
+          "sameAs": ["https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a"]
         },
         {
           "@type": "WebSite",
@@ -65,8 +51,12 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"Fira Code"', 'ui-monospace', 'monospace']
+                    },
                     colors: {
-                        brand: { orange: '#f97316', dark: '#090d16', card: '#0f172a' }
+                        accent: { DEFAULT: '#f97316', hover: '#fb923c' }
                     }
                 }
             }
@@ -74,241 +64,274 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        code, pre, .font-mono { font-family: 'Fira Code', monospace; }
-        .pixel-title { text-shadow: 4px 4px 0 #c2410c; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
 
-    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="/" class="font-mono text-lg font-bold text-white flex items-center space-x-2" aria-label="Structural Sensei home">
-                <span class="text-orange-500" aria-hidden="true">&lt;</span>
-                <span>Structural Sensei</span>
-                <span class="text-orange-500" aria-hidden="true">/&gt;</span>
-            </a>
-            <nav aria-label="Contact" class="flex items-center space-x-6 text-sm font-medium text-slate-300">
-                <a href="#services" class="hover:text-orange-400 transition">Services</a>
-                <a href="#contact" class="hover:text-orange-400 transition">Contact</a>
+    <header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-8">
+            <a href="/" class="font-mono text-base font-semibold text-white">Structural Sensei</a>
+            <nav aria-label="Primary" class="flex items-center gap-6 text-sm text-slate-400">
+                <a href="#services" class="hover:text-white transition">Services</a>
+                <a href="#takeoff" class="hover:text-white transition">Sensei Takeoff</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
             </nav>
         </div>
     </header>
 
     <main class="flex-1">
-        <!-- Hero -->
-        <section class="py-24 bg-gradient-to-b from-slate-950 via-slate-900/40 to-slate-950 border-b border-slate-900">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
-                <p class="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/30 px-3 py-1 rounded-full text-orange-400 text-xs font-mono mb-6">
-                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse" aria-hidden="true"></span>
-                    <span>Engineering &amp; Automation Hub</span>
-                </p>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-                    Bridging Civil Engineering <br class="hidden md:inline"/>and <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">Professional Automation</span>
+
+        <section class="border-b border-slate-900">
+            <div class="mx-auto max-w-6xl px-5 py-24 lg:px-8 lg:py-32">
+                <p class="font-mono text-sm text-accent">Python automation &middot; Data architecture &middot; Workflow tools</p>
+                <h1 class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                    Software for engineering teams that still work in spreadsheets.
                 </h1>
-                <p class="text-slate-400 text-lg md:text-xl max-w-3xl mb-10 leading-relaxed">
-                    A technical manager with 13+ years of experience and a background in civil engineering. I build Python automation, data architecture and workflow tools that turn academic knowledge into practical results.
+                <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
+                    I'm Wico Buys. I have a civil engineering background and more than 13 years in technical management,
+                    and I build the tools that sit between the work and the reporting: scripts, data models and
+                    workflows that remove manual steps and reduce errors.
                 </p>
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
-                    <a href="https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a" target="_blank" rel="noopener noreferrer" class="bg-orange-600 hover:bg-orange-500 text-white font-semibold px-6 py-3 rounded-lg transition shadow-lg shadow-orange-600/20">Hire on Upwork</a>
-                    <a href="mailto:wico.pydev@gmail.com" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold px-6 py-3 rounded-lg transition">Email Me</a>
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <a href="https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a" target="_blank" rel="noopener noreferrer"
+                       class="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition">
+                        Hire on Upwork
+                    </a>
+                    <a href="#contact"
+                       class="rounded-md border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-slate-500 transition">
+                        Send a message
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Services -->
-        <section id="services" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="mb-12">
-                <div class="text-orange-500 font-mono text-sm font-semibold uppercase tracking-wider mb-2">// What I Do</div>
-                <h2 class="text-3xl font-bold text-white">Services</h2>
+        <section id="services" class="border-b border-slate-900">
+            <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8">
+                <h2 class="text-2xl font-semibold text-white">Services</h2>
+                <p class="mt-2 max-w-2xl text-slate-400">Remote engagements for teams that want a specific process fixed properly.</p>
+
+                <div class="mt-12 grid gap-px overflow-hidden rounded-lg border border-slate-800 bg-slate-800 md:grid-cols-3">
+                    <article class="bg-slate-950 p-8">
+                        <h3 class="font-semibold text-white">Python automation</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                            Scripts and small internal tools that replace repetitive work: data pulls, report generation,
+                            file processing and scheduled jobs. Each one is documented and easy to hand over.
+                        </p>
+                    </article>
+                    <article class="bg-slate-950 p-8">
+                        <h3 class="font-semibold text-white">Data architecture and SQL</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                            Data models, queries and views designed around how the business actually reports. The goal
+                            is numbers that people trust without rebuilding them each month.
+                        </p>
+                    </article>
+                    <article class="bg-slate-950 p-8">
+                        <h3 class="font-semibold text-white">Workflow streamlining</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                            Practical improvements to LIMS, ERP and CRM processes, including data handoffs between
+                            systems and the checks that stop errors from travelling downstream.
+                        </p>
+                    </article>
+                </div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-slate-900/90 border border-slate-800 hover:border-orange-500/50 rounded-xl p-6 transition duration-300 shadow-xl">
-                    <h3 class="text-lg font-bold text-white mb-2">Custom Python Automation</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Scripts and tools that replace repetitive manual work in engineering and office processes.</p>
-                </div>
-                <div class="bg-slate-900/90 border border-slate-800 hover:border-orange-500/50 rounded-xl p-6 transition duration-300 shadow-xl">
-                    <h3 class="text-lg font-bold text-white mb-2">Data Architecture &amp; SQL Design</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Clean, reliable data models and queries that make reporting faster and easier to trust.</p>
-                </div>
-                <div class="bg-slate-900/90 border border-slate-800 hover:border-orange-500/50 rounded-xl p-6 transition duration-300 shadow-xl">
-                    <h3 class="text-lg font-bold text-white mb-2">Workflow Streamlining</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Practical improvements to LIMS, ERP and CRM workflows that cut errors and save time.</p>
-                </div>
-            </div>
-
-
         </section>
 
-        <!-- Pixel cat stage -->
-        <section id="cat-stage" class="relative w-full h-[460px] overflow-hidden bg-slate-950 border-y border-slate-900">
-            <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: linear-gradient(#f97316 1px, transparent 1px), linear-gradient(90deg, #f97316 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
-
-            <div class="relative z-10 h-full flex flex-col items-center pt-16 px-6 text-center pointer-events-none">
-                <p class="font-mono text-xs text-orange-400 tracking-[0.3em] uppercase mb-5">Coming soon</p>
-                <h2 class="pixel-title font-mono text-4xl md:text-6xl font-bold text-white uppercase tracking-wider mb-4">Structuralsensei</h2>
-                <p class="text-slate-300 text-base md:text-lg max-w-xl">is bringing something new and powerful to the table soon.</p>
+        <section id="takeoff" class="border-b border-slate-900">
+            <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8">
+                <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+                    <div>
+                        <p class="font-mono text-sm text-accent">Product</p>
+                        <h2 class="mt-3 text-2xl font-semibold text-white">Sensei Takeoff</h2>
+                        <p class="mt-4 leading-relaxed text-slate-400">
+                            A Chrome extension for quantity takeoffs directly in the browser. Measure linear, area and
+                            count items on drawings, calibrate the scale, and export a bill of quantities to Excel.
+                        </p>
+                        <ul class="mt-6 space-y-2 text-sm text-slate-400">
+                            <li>Linear, area and count measurements</li>
+                            <li>Scale calibration saved between sessions</li>
+                            <li>Excel BOQ export generated on your device</li>
+                        </ul>
+                        <p class="mt-6 text-sm text-slate-500">
+                            Measurements stay on your device. Read the <a href="privacy.html" class="text-slate-300 underline underline-offset-4 hover:text-white">privacy policy</a> for details.
+                        </p>
+                    </div>
+                    <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-8">
+                        <div class="font-mono text-xs text-slate-500">Export summary</div>
+                        <dl class="mt-6 space-y-4 text-sm">
+                            <div class="flex justify-between border-b border-slate-800 pb-3">
+                                <dt class="text-slate-400">Linear measurements</dt><dd class="font-mono text-slate-200">Metres</dd>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800 pb-3">
+                                <dt class="text-slate-400">Area measurements</dt><dd class="font-mono text-slate-200">Square metres</dd>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800 pb-3">
+                                <dt class="text-slate-400">Count items</dt><dd class="font-mono text-slate-200">Units</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-slate-400">Output</dt><dd class="font-mono text-slate-200">.xlsx</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div id="cat-wrap" class="absolute bottom-4 left-1/2 w-[220px] h-[220px] -ml-[110px] z-0" aria-hidden="true">
-                <svg id="cat" viewBox="0 0 200 200" width="220" height="220" overflow="visible" style="overflow: visible">
-                    <!-- shadow -->
-                    <ellipse cx="100" cy="196" rx="62" ry="6" fill="#000" opacity="0.35"/>
+        <section class="border-b border-slate-900">
+            <div class="mx-auto flex max-w-6xl flex-col items-center px-5 py-20 text-center lg:px-8">
+                <p class="font-mono text-xs uppercase tracking-[0.3em] text-accent">Coming soon</p>
+                <h2 class="mt-4 text-3xl font-bold text-white sm:text-4xl">Structuralsensei</h2>
+                <p class="mt-3 max-w-xl text-slate-400">is bringing something new and powerful to the table soon.</p>
+                <div id="cat-wrap" class="relative mt-10 h-[200px] w-[200px]" aria-hidden="true">
+                    <svg id="cat" viewBox="0 0 200 200" width="200" height="200" style="overflow: visible">
+                        <ellipse cx="100" cy="196" rx="62" ry="6" fill="#000" opacity="0.35"/>
+                        <g id="cat-tail">
+                            <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#0f172a" stroke-width="19" stroke-linecap="round"/>
+                            <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#f97316" stroke-width="13" stroke-linecap="round"/>
+                        </g>
+                        <g id="cat-body">
+                            <ellipse cx="100" cy="152" rx="52" ry="42" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="100" cy="162" rx="26" ry="24" fill="#fed7aa"/>
+                            <ellipse cx="80" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="120" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                        </g>
+                        <g id="cat-head">
+                            <path d="M68 66 L64 22 L98 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M132 66 L136 22 L102 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M71 62 L69 36 L86 52 Z" fill="#fed7aa"/>
+                            <path d="M129 62 L131 36 L114 52 Z" fill="#fed7aa"/>
+                            <ellipse cx="100" cy="88" rx="46" ry="40" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M100 50 L100 62 M88 54 L90 64 M112 54 L110 64" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="81" cy="88" rx="10" ry="11" fill="#ffffff"/>
+                            <circle id="pupil-l" cx="81" cy="89" r="5" fill="#0f172a"/>
+                            <ellipse id="lid-l" cx="81" cy="88" rx="11" ry="12" fill="#f97316"/>
+                            <ellipse cx="119" cy="88" rx="10" ry="11" fill="#ffffff"/>
+                            <circle id="pupil-r" cx="119" cy="89" r="5" fill="#0f172a"/>
+                            <ellipse id="lid-r" cx="119" cy="88" rx="11" ry="12" fill="#f97316"/>
+                            <path d="M96 102 L104 102 L100 107 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M100 107 Q96 113 91 110 M100 107 Q104 113 109 110" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M70 104 L50 100 M70 110 L50 112 M130 104 L150 100 M130 110 L150 112" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
 
-                    <!-- tail -->
-                    <g id="cat-tail">
-                        <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#0f172a" stroke-width="19" stroke-linecap="round"/>
-                        <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#f97316" stroke-width="13" stroke-linecap="round"/>
-                    </g>
+        <section id="contact" class="border-b border-slate-900">
+            <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8">
+                <div class="grid gap-12 lg:grid-cols-2">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-white">Get in touch</h2>
+                        <p class="mt-4 leading-relaxed text-slate-400">
+                            Tell me about the process you want to improve, the systems involved and what a good result looks like.
+                        </p>
+                        <div class="mt-8 space-y-3 text-sm">
+                            <a href="mailto:wico.pydev@gmail.com" class="block font-mono text-slate-200 hover:text-accent transition">wico.pydev@gmail.com</a>
+                            <a href="https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a" target="_blank" rel="noopener noreferrer" class="block font-mono text-slate-200 hover:text-accent transition">Upwork profile</a>
+                        </div>
+                    </div>
 
-                    <!-- body -->
-                    <g id="cat-body">
-                        <ellipse cx="100" cy="152" rx="52" ry="42" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
-                        <ellipse cx="100" cy="162" rx="26" ry="24" fill="#fed7aa"/>
-                        <ellipse cx="80" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
-                        <ellipse cx="120" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
-                    </g>
+                    <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                        <input type="hidden" name="access_key" value="025ccc21-ffe1-42b1-889b-3ba54fb682a2">
+                        <input type="hidden" name="subject" value="New enquiry from structuralsensei.cc">
+                        <input type="hidden" name="from_name" value="Structural Sensei website">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
-                    <!-- head -->
-                    <g id="cat-head">
-                        <path d="M68 66 L64 22 L98 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M132 66 L136 22 L102 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M71 62 L69 36 L86 52 Z" fill="#fed7aa"/>
-                        <path d="M129 62 L131 36 L114 52 Z" fill="#fed7aa"/>
-
-                        <ellipse cx="100" cy="88" rx="46" ry="40" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
-                        <path d="M100 50 L100 62 M88 54 L90 64 M112 54 L110 64" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
-
-                        <!-- eyes -->
-                        <ellipse cx="81" cy="88" rx="10" ry="11" fill="#ffffff"/>
-                        <circle id="pupil-l" cx="81" cy="89" r="5" fill="#0f172a"/>
-                        <ellipse id="lid-l" cx="81" cy="88" rx="11" ry="12" fill="#f97316"/>
-
-                        <ellipse cx="119" cy="88" rx="10" ry="11" fill="#ffffff"/>
-                        <circle id="pupil-r" cx="119" cy="89" r="5" fill="#0f172a"/>
-                        <ellipse id="lid-r" cx="119" cy="88" rx="11" ry="12" fill="#f97316"/>
-
-                        <!-- nose and mouth -->
-                        <path d="M96 102 L104 102 L100 107 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M100 107 Q96 113 91 110 M100 107 Q104 113 109 110" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-
-                        <!-- whiskers -->
-                        <path d="M70 104 L50 100 M70 110 L50 112 M130 104 L150 100 M130 110 L150 112" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
-                    </g>
-                </svg>
+                        <div>
+                            <label for="name" class="mb-1.5 block text-sm text-slate-400">Name</label>
+                            <input id="name" type="text" name="name" required autocomplete="name"
+                                   class="w-full rounded-md border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm text-slate-200 placeholder-slate-600 focus:border-accent focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="email" class="mb-1.5 block text-sm text-slate-400">Email</label>
+                            <input id="email" type="email" name="email" required autocomplete="email"
+                                   class="w-full rounded-md border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm text-slate-200 placeholder-slate-600 focus:border-accent focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="message" class="mb-1.5 block text-sm text-slate-400">Message</label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="w-full rounded-md border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm text-slate-200 placeholder-slate-600 focus:border-accent focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition">
+                            Send message
+                        </button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer / Contact -->
-    <footer id="contact" class="bg-slate-950 py-12 border-t border-slate-900 text-slate-400 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <div class="font-mono text-white text-base font-bold mb-2">
-                    <span class="text-orange-500" aria-hidden="true">&lt;</span>Structural Sensei<span class="text-orange-500" aria-hidden="true">/&gt;</span>
-                </div>
-                <p class="text-xs text-slate-500">Mastering the art of design, one system at a time.</p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-6 text-xs">
-                <a href="https://www.upwork.com/freelancers/~018dd551fe9dd4aa2a" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">Upwork Profile</a>
-                <a href="mailto:wico.pydev@gmail.com" class="hover:text-orange-400 transition">wico.pydev@gmail.com</a>
-            </div>
-
-            <div class="text-xs text-slate-500 text-center">
-                &copy; 2026 Structural Sensei. All rights reserved.<br>
-                <a href="privacy.html" class="hover:text-orange-400 transition">Privacy Policy</a>
-            </div>
+    <footer>
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            <span>&copy; 2026 Structural Sensei. All rights reserved.</span>
+            <a href="privacy.html" class="hover:text-slate-300 transition">Privacy policy</a>
         </div>
     </footer>
 
-
     <script>
-    (function () {
-        const stage = document.getElementById('cat-stage');
-        const wrap = document.getElementById('cat-wrap');
-        const head = document.getElementById('cat-head');
-        const body = document.getElementById('cat-body');
-        const tail = document.getElementById('cat-tail');
-        const pupils = [document.getElementById('pupil-l'), document.getElementById('pupil-r')];
-        const lids = [document.getElementById('lid-l'), document.getElementById('lid-r')];
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        (function () {
+            var stage = document.getElementById('cat-wrap');
+            var head = document.getElementById('cat-head');
+            var body = document.getElementById('cat-body');
+            var tail = document.getElementById('cat-tail');
+            var pupils = [document.getElementById('pupil-l'), document.getElementById('pupil-r')];
+            var lids = [document.getElementById('lid-l'), document.getElementById('lid-r')];
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-        head.style.transformOrigin = '100px 100px';
-        body.style.transformOrigin = '100px 194px';
-        tail.style.transformOrigin = '146px 176px';
-        lids[0].style.transformOrigin = '81px 76px';
-        lids[1].style.transformOrigin = '119px 76px';
-        lids.forEach(l => l.style.transform = 'scaleY(0)');
+            head.style.transformOrigin = '100px 100px';
+            body.style.transformOrigin = '100px 194px';
+            tail.style.transformOrigin = '146px 176px';
+            lids[0].style.transformOrigin = '81px 76px';
+            lids[1].style.transformOrigin = '119px 76px';
+            lids.forEach(function (l) { l.style.transform = 'scaleY(0)'; });
 
-        let pointer = null;
-        if (!reduce) {
-            window.addEventListener('mousemove', e => { pointer = { x: e.clientX, y: e.clientY }; });
-            window.addEventListener('touchmove', e => {
-                const t = e.touches[0];
+            if (reduce) { return; }
+
+            var pointer = null;
+            window.addEventListener('mousemove', function (e) { pointer = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('touchmove', function (e) {
+                var t = e.touches[0];
                 pointer = { x: t.clientX, y: t.clientY };
             }, { passive: true });
-        }
 
-        let catX = 0;
-        let nextBlink = 1800;
-        let blinkStart = -1;
+            var nextBlink = 1800;
+            var blinkStart = -1;
 
-        function frame(t) {
-            const sr = stage.getBoundingClientRect();
-            const baseX = sr.left + sr.width / 2;
-            const baseY = sr.bottom - 150; // approximate head height, unaffected by the cat's own motion
+            function frame(t) {
+                var r = stage.getBoundingClientRect();
+                var cx = r.left + r.width / 2;
+                var cy = r.top + r.height * 0.3;
 
-            // Pointer or idle wandering gaze
-            let px, py;
-            if (pointer) { px = pointer.x; py = pointer.y; }
-            else { px = baseX + Math.sin(t / 2200) * sr.width * 0.3; py = sr.top + sr.height * 0.35; }
+                var px = pointer ? pointer.x : cx + Math.sin(t / 2200) * r.width * 1.5;
+                var py = pointer ? pointer.y : cy + 40;
+                var dx = px - cx;
+                var dy = py - cy;
 
-            const dx = px - (baseX + catX);
-            const dy = py - baseY;
+                var headRot = clamp(dx / 350, -1, 1) * 14 + Math.sin(t / 900) * 1.5;
+                var headLift = clamp(dy / 250, -1, 1) * -3;
+                head.style.transform = 'translate(0px, ' + headLift.toFixed(2) + 'px) rotate(' + headRot.toFixed(2) + 'deg)';
 
-            // Body glides toward the cursor more slowly than the head turns
-            const targetX = clamp((px - baseX) * 0.12, -55, 55);
-            const dist = Math.abs(targetX - catX);
-            catX += (targetX - catX) * 0.035;
-            const walking = dist > 2;
-            const bob = walking ? Math.abs(Math.sin(t / 120)) * -3 : 0;
-            wrap.style.transform = 'translate(' + catX.toFixed(2) + 'px, ' + bob.toFixed(2) + 'px)';
+                var nx = clamp(dx / 180, -1, 1) * 4.5;
+                var ny = clamp(dy / 180, -1, 1) * 3.5;
+                pupils.forEach(function (p) { p.style.transform = 'translate(' + nx.toFixed(2) + 'px, ' + ny.toFixed(2) + 'px)'; });
 
-            // Breathing
-            body.style.transform = 'scaleY(' + (1 + 0.012 * Math.sin(t / 650)).toFixed(4) + ')';
+                body.style.transform = 'scaleY(' + (1 + 0.012 * Math.sin(t / 650)).toFixed(4) + ')';
+                tail.style.transform = 'rotate(' + (Math.sin(t / 480) * 9).toFixed(2) + 'deg)';
 
-            // Head turns and tilts toward the cursor, with a slight idle sway
-            const headRot = clamp(dx / 350, -1, 1) * 14 + Math.sin(t / 900) * 1.5;
-            const headLift = clamp(dy / 250, -1, 1) * -3;
-            head.style.transform = 'translate(0px, ' + headLift.toFixed(2) + 'px) rotate(' + headRot.toFixed(2) + 'deg)';
+                if (blinkStart < 0 && t > nextBlink) { blinkStart = t; }
+                var blink = 0;
+                if (blinkStart >= 0) {
+                    var p = (t - blinkStart) / 150;
+                    if (p >= 1) { blinkStart = -1; nextBlink = t + 2000 + Math.random() * 3000; }
+                    else { blink = Math.sin(p * Math.PI); }
+                }
+                lids.forEach(function (l) { l.style.transform = 'scaleY(' + blink.toFixed(3) + ')'; });
 
-            // Pupils look toward the cursor inside the eyes
-            const nx = clamp(dx / 180, -1, 1) * 4.5;
-            const ny = clamp(dy / 180, -1, 1) * 3.5;
-            pupils.forEach(p => p.style.transform = 'translate(' + nx.toFixed(2) + 'px, ' + ny.toFixed(2) + 'px)');
-
-            // Natural blink every 2 to 5 seconds
-            if (blinkStart < 0 && t > nextBlink) blinkStart = t;
-            let blink = 0;
-            if (blinkStart >= 0) {
-                const p = (t - blinkStart) / 150;
-                if (p >= 1) { blinkStart = -1; nextBlink = t + 2000 + Math.random() * 3000; }
-                else blink = Math.sin(p * Math.PI);
+                requestAnimationFrame(frame);
             }
-            lids.forEach(l => l.style.transform = 'scaleY(' + blink.toFixed(3) + ')');
-
-            // Tail sways
-            tail.style.transform = 'rotate(' + (Math.sin(t / 480) * 9).toFixed(2) + 'deg)';
-
-            if (!reduce) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-    })();
+            requestAnimationFrame(frame);
+        })();
     </script>
 </body>
 </html>
