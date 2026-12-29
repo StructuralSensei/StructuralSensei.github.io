@@ -78,6 +78,7 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         code, pre, .font-mono { font-family: 'Fira Code', monospace; }
+        .pixel-title { text-shadow: 4px 4px 0 #c2410c; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
@@ -139,17 +140,65 @@
                 </div>
             </div>
 
-            <!-- Python-style logic preview -->
-            <div class="mt-12 bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl overflow-x-auto">
-                <div class="font-mono text-xs text-slate-500 mb-4">automation_preview.py</div>
-<pre class="font-mono text-sm leading-relaxed text-slate-300"><span class="text-purple-400">class</span> <span class="text-orange-400">ReportAutomation</span>:
-    <span class="text-purple-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-slate-300">self, source</span>):
-        <span class="text-slate-300">self.source = source</span>
 
-    <span class="text-purple-400">def</span> <span class="text-sky-400">run</span>(<span class="text-slate-300">self</span>):
-        <span class="text-slate-500"># Pull, clean and publish in one step</span>
-        <span class="text-slate-300">data = self.load()</span>
-        <span class="text-purple-400">return</span> <span class="text-slate-300">self.publish(self.clean(data))</span></pre>
+        </section>
+
+        <!-- Pixel cat stage -->
+        <section id="cat-stage" class="relative w-full h-[460px] overflow-hidden bg-slate-950 border-y border-slate-900">
+            <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: linear-gradient(#f97316 1px, transparent 1px), linear-gradient(90deg, #f97316 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
+
+            <div class="relative z-10 h-full flex flex-col items-center pt-16 px-6 text-center pointer-events-none">
+                <p class="font-mono text-xs text-orange-400 tracking-[0.3em] uppercase mb-5">Coming soon</p>
+                <h2 class="pixel-title font-mono text-4xl md:text-6xl font-bold text-white uppercase tracking-wider mb-4">Structuralsensei</h2>
+                <p class="text-slate-300 text-base md:text-lg max-w-xl">is bringing something new and powerful to the table soon.</p>
+            </div>
+
+            <div id="cat-wrap" class="absolute bottom-4 left-1/2 w-[220px] h-[220px] -ml-[110px] z-0" aria-hidden="true">
+                <svg id="cat" viewBox="0 0 200 200" width="220" height="220" overflow="visible" style="overflow: visible">
+                    <!-- shadow -->
+                    <ellipse cx="100" cy="196" rx="62" ry="6" fill="#000" opacity="0.35"/>
+
+                    <!-- tail -->
+                    <g id="cat-tail">
+                        <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#0f172a" stroke-width="19" stroke-linecap="round"/>
+                        <path d="M146 176 C186 182 192 138 180 116" fill="none" stroke="#f97316" stroke-width="13" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- body -->
+                    <g id="cat-body">
+                        <ellipse cx="100" cy="152" rx="52" ry="42" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                        <ellipse cx="100" cy="162" rx="26" ry="24" fill="#fed7aa"/>
+                        <ellipse cx="80" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                        <ellipse cx="120" cy="186" rx="14" ry="9" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                    </g>
+
+                    <!-- head -->
+                    <g id="cat-head">
+                        <path d="M68 66 L64 22 L98 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M132 66 L136 22 L102 50 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M71 62 L69 36 L86 52 Z" fill="#fed7aa"/>
+                        <path d="M129 62 L131 36 L114 52 Z" fill="#fed7aa"/>
+
+                        <ellipse cx="100" cy="88" rx="46" ry="40" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                        <path d="M100 50 L100 62 M88 54 L90 64 M112 54 L110 64" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- eyes -->
+                        <ellipse cx="81" cy="88" rx="10" ry="11" fill="#ffffff"/>
+                        <circle id="pupil-l" cx="81" cy="89" r="5" fill="#0f172a"/>
+                        <ellipse id="lid-l" cx="81" cy="88" rx="11" ry="12" fill="#f97316"/>
+
+                        <ellipse cx="119" cy="88" rx="10" ry="11" fill="#ffffff"/>
+                        <circle id="pupil-r" cx="119" cy="89" r="5" fill="#0f172a"/>
+                        <ellipse id="lid-r" cx="119" cy="88" rx="11" ry="12" fill="#f97316"/>
+
+                        <!-- nose and mouth -->
+                        <path d="M96 102 L104 102 L100 107 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M100 107 Q96 113 91 110 M100 107 Q104 113 109 110" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- whiskers -->
+                        <path d="M70 104 L50 100 M70 110 L50 112 M130 104 L150 100 M130 110 L150 112" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                </svg>
             </div>
         </section>
     </main>
@@ -176,5 +225,90 @@
         </div>
     </footer>
 
+
+    <script>
+    (function () {
+        const stage = document.getElementById('cat-stage');
+        const wrap = document.getElementById('cat-wrap');
+        const head = document.getElementById('cat-head');
+        const body = document.getElementById('cat-body');
+        const tail = document.getElementById('cat-tail');
+        const pupils = [document.getElementById('pupil-l'), document.getElementById('pupil-r')];
+        const lids = [document.getElementById('lid-l'), document.getElementById('lid-r')];
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        head.style.transformOrigin = '100px 100px';
+        body.style.transformOrigin = '100px 194px';
+        tail.style.transformOrigin = '146px 176px';
+        lids[0].style.transformOrigin = '81px 76px';
+        lids[1].style.transformOrigin = '119px 76px';
+        lids.forEach(l => l.style.transform = 'scaleY(0)');
+
+        let pointer = null;
+        if (!reduce) {
+            window.addEventListener('mousemove', e => { pointer = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('touchmove', e => {
+                const t = e.touches[0];
+                pointer = { x: t.clientX, y: t.clientY };
+            }, { passive: true });
+        }
+
+        let catX = 0;
+        let nextBlink = 1800;
+        let blinkStart = -1;
+
+        function frame(t) {
+            const sr = stage.getBoundingClientRect();
+            const baseX = sr.left + sr.width / 2;
+            const baseY = sr.bottom - 150; // approximate head height, unaffected by the cat's own motion
+
+            // Pointer or idle wandering gaze
+            let px, py;
+            if (pointer) { px = pointer.x; py = pointer.y; }
+            else { px = baseX + Math.sin(t / 2200) * sr.width * 0.3; py = sr.top + sr.height * 0.35; }
+
+            const dx = px - (baseX + catX);
+            const dy = py - baseY;
+
+            // Body glides toward the cursor more slowly than the head turns
+            const targetX = clamp((px - baseX) * 0.12, -55, 55);
+            const dist = Math.abs(targetX - catX);
+            catX += (targetX - catX) * 0.035;
+            const walking = dist > 2;
+            const bob = walking ? Math.abs(Math.sin(t / 120)) * -3 : 0;
+            wrap.style.transform = 'translate(' + catX.toFixed(2) + 'px, ' + bob.toFixed(2) + 'px)';
+
+            // Breathing
+            body.style.transform = 'scaleY(' + (1 + 0.012 * Math.sin(t / 650)).toFixed(4) + ')';
+
+            // Head turns and tilts toward the cursor, with a slight idle sway
+            const headRot = clamp(dx / 350, -1, 1) * 14 + Math.sin(t / 900) * 1.5;
+            const headLift = clamp(dy / 250, -1, 1) * -3;
+            head.style.transform = 'translate(0px, ' + headLift.toFixed(2) + 'px) rotate(' + headRot.toFixed(2) + 'deg)';
+
+            // Pupils look toward the cursor inside the eyes
+            const nx = clamp(dx / 180, -1, 1) * 4.5;
+            const ny = clamp(dy / 180, -1, 1) * 3.5;
+            pupils.forEach(p => p.style.transform = 'translate(' + nx.toFixed(2) + 'px, ' + ny.toFixed(2) + 'px)');
+
+            // Natural blink every 2 to 5 seconds
+            if (blinkStart < 0 && t > nextBlink) blinkStart = t;
+            let blink = 0;
+            if (blinkStart >= 0) {
+                const p = (t - blinkStart) / 150;
+                if (p >= 1) { blinkStart = -1; nextBlink = t + 2000 + Math.random() * 3000; }
+                else blink = Math.sin(p * Math.PI);
+            }
+            lids.forEach(l => l.style.transform = 'scaleY(' + blink.toFixed(3) + ')');
+
+            // Tail sways
+            tail.style.transform = 'rotate(' + (Math.sin(t / 480) * 9).toFixed(2) + 'deg)';
+
+            if (!reduce) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    })();
+    </script>
 </body>
 </html>
