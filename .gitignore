@@ -1,9 +1,0 @@
-.DS_Store
-Thumbs.db
-__pycache__/
-*.pyc
-.idea/
-.vscode/
-# secrets only - the rest of assets/ MUST be tracked (logo, GIFs, css)
-assets/api_key.txt
-*.bak
